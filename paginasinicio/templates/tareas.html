@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<main class="container">
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <h1 class="text-center display-4 py-4">{{ tipopagina }}</h1>
+            <ul class="list-group">
+                {% for tarea in tareas %}
+                    <a class="list-group-item list-group-item-action" href="{% url 'detalle_tarea' tarea.id %}">
+                        <header class="d-flex justify-content-between">
+                            {% if tarea.importante %}
+                                <h4 class="fw-bold text-success">{{ tarea.titulo }}</h4>
+                            {% else %}
+                                <h4 class="fw-bold">{{ tarea.titulo }}</h4>
+                            {% endif %}
+                            <span class="badge bg-secondary align-self-center">{{ tarea.usuario.username }}</span>
+                        </header>
+                        <p class="mb-1">{{ tarea.descripcion }}</p>
+                        {% if tarea.dato_completo %}
+                            <small class="text-muted">Completada: {{ tarea.dato_completo|date:'M j Y, H:i' }}</small>
+                        {% endif %}
+                    </a>
+                {% empty %}
+                    <li class="list-group-item text-center text-muted">No hay tareas registradas en esta sección.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</main>
+{% endblock %}
