@@ -16,6 +16,7 @@
                             <span class="badge bg-secondary align-self-center">{{ tarea.usuario.username }}</span>
                         </header>
                         <p class="mb-1">{{ tarea.descripcion }}</p>
+                        <p class="mb-1">{{ tarea.importante }}</p>
                         {% if tarea.dato_completo %}
                             <small class="text-muted">Completada: {{ tarea.dato_completo|date:'M j Y, H:i' }}</small>
                         {% endif %}
